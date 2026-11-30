@@ -1,0 +1,227 @@
+{
+  "entities": {
+    "TeacherWorkspace": {
+      "title": "TeacherWorkspace",
+      "description": "Root workspace metadata document for an authenticated teacher.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerUid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "school": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "ownerUid", "displayName", "school", "createdAt", "updatedAt"]
+    },
+    "TeacherPrivateProfile": {
+      "title": "TeacherPrivateProfile",
+      "description": "Isolated private teacher PII profile (email, full name, school).",
+      "type": "object",
+      "properties": {
+        "ownerUid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 254
+        },
+        "name": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "school": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerUid", "email", "name", "school", "createdAt", "updatedAt"]
+    },
+    "TeacherQuizRecord": {
+      "title": "TeacherQuizRecord",
+      "description": "A persistent user-created or customized quiz preset and document belonging to a teacher.",
+      "type": "object",
+      "properties": {
+        "ownerUid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "presetId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "entryKind": {
+          "type": "string",
+          "enum": ["preset", "history"]
+        },
+        "preset": {
+          "type": "object",
+          "description": "QuizPreset metadata object for group placement and quick selection."
+        },
+        "quiz": {
+          "type": "object",
+          "description": "Full QuizDocument payload including questions, points, and sanitized media references."
+        },
+        "savedAt": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerUid", "presetId", "entryKind", "preset", "quiz", "savedAt", "createdAt", "updatedAt"]
+    },
+    "TeacherTopicGroupsDoc": {
+      "title": "TeacherTopicGroupsDoc",
+      "description": "Persistent classes, subjects, topic group organization, and deletion flags for a teacher.",
+      "type": "object",
+      "properties": {
+        "ownerUid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "customGroupsByScope": { "type": "object" },
+        "renamedGroupsByScope": { "type": "object" },
+        "hiddenGroupsByScope": { "type": "object" },
+        "presetGroupOverrides": { "type": "object" },
+        "hiddenPresetIds": { "type": "array" },
+        "permanentlyDeletedPresetIds": { "type": "array" },
+        "customGrades": { "type": "array" },
+        "renamedGrades": { "type": "object" },
+        "hiddenGrades": { "type": "array" },
+        "gradeOrder": { "type": "array" },
+        "presetGradeOverrides": { "type": "object" },
+        "customSubjects": { "type": "array" },
+        "renamedSubjects": { "type": "object" },
+        "hiddenSubjects": { "type": "array" },
+        "subjectOrder": { "type": "array" },
+        "presetSubjectOverrides": { "type": "object" },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerUid",
+        "customGroupsByScope",
+        "renamedGroupsByScope",
+        "hiddenGroupsByScope",
+        "presetGroupOverrides",
+        "hiddenPresetIds",
+        "permanentlyDeletedPresetIds",
+        "customGrades",
+        "renamedGrades",
+        "hiddenGrades",
+        "gradeOrder",
+        "presetGradeOverrides",
+        "customSubjects",
+        "renamedSubjects",
+        "hiddenSubjects",
+        "subjectOrder",
+        "presetSubjectOverrides",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "HostedFormPublicDoc": {
+      "title": "HostedFormPublicDoc",
+      "description": "Short-link public quiz document for student Modulo Web access without PII.",
+      "type": "object",
+      "properties": {
+        "formId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerUid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "teacherLabel": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "quiz": {
+          "type": "object",
+          "description": "Sanitized QuizDocument payload for student interactive execution."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["formId", "ownerUid", "teacherLabel", "quiz", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/TeacherWorkspace" },
+      "description": "Owner-only workspace anchor document for a teacher."
+    },
+    "/users/{userId}/private/{docId}": {
+      "schema": { "$ref": "#/entities/TeacherPrivateProfile" },
+      "description": "Owner-only private PII profile document (docId = profile)."
+    },
+    "/users/{userId}/quizzes/{quizDocId}": {
+      "schema": { "$ref": "#/entities/TeacherQuizRecord" },
+      "description": "Teacher-owned persistent quizzes and customized presets."
+    },
+    "/users/{userId}/settings/{settingId}": {
+      "schema": { "$ref": "#/entities/TeacherTopicGroupsDoc" },
+      "description": "Teacher-owned topic groups, grades, and subjects configuration (settingId = topicGroups)."
+    },
+    "/hostedForms/{formId}": {
+      "schema": { "$ref": "#/entities/HostedFormPublicDoc" },
+      "description": "Public get-by-ID student quiz payload for short /modulo/{formId} sharing without PII."
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "Veri App",
+  "description": "Genera verifiche in Google Moduli e attività Canvas di Balduino Montoneri.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
